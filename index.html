@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Nineteen Bocilku</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #ffe4ef, #ffc1dc);
+      font-family: Arial, sans-serif;
+      color: #9c245b;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    main {
+      width: 100%;
+      max-width: 440px;
+      padding: 32px 24px;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 12px 35px #ad34652b;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin: 15px 0;
+    }
+
+    p {
+      line-height: 1.6;
+      font-size: 17px;
+    }
+
+    .emoji {
+      font-size: 65px;
+    }
+
+    button {
+      display: inline-block;
+      border: 0;
+      border-radius: 30px;
+      background: #b52d70;
+      color: white;
+      padding: 14px 22px;
+      margin: 8px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .secondary {
+      background: #f6d7e5;
+      color: #8b2050;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .efek {
+      position: fixed;
+      top: -50px;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 27px;
+      animation: jatuh var(--durasi) linear forwards;
+    }
+
+    @keyframes jatuh {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <section id="awal">
+      <div class="emoji">🎂</div>
+      <h1>Sweet Nineteen Bocilku!</h1>
+      <p>Ada pesan spesial buat kamu 💌</p>
+      <button id="buka">Buka ucapan 💖</button>
+    </section>
+
+    <section id="ucapan" hidden>
+      <div class="emoji">🥳</div>
+      <h1>Selamat Ulang Tahun ke-19!</h1>
+      <p>
+        Semoga panjang umur, sehat selalu,
+        makin bahagia, dan semua impian kamu
+        tercapai. Terima kasih sudah hadir
+        dan jadi orang spesial buat aku. 💗
+      </p>
+      <button id="lanjut">Ada satu hal lagi...</button>
+    </section>
+
+    <section id="tembak" hidden>
+      <div class="emoji">💌</div>
+      <h1>Mau Jadi Pacar Aku?</h1>
+      <p>
+        Aku suka sama kamu.
+        Kamu mau nggak jadi pacar aku? 💖
+      </p>
+      <button id="mau">Mau 💖</button>
+      <button id="pikir" class="secondary">
+        Aku pikir dulu ya 🤍
+      </button>
+      <p id="hasil"></p>
+    </section>
+  </main>
+
+  <script>
+    // Ganti dengan nomor WhatsApp kamu sendiri.
+    // Gunakan format 62, tanpa + atau spasi.
+    const nomorWA = "6285930017833";
+
+    function efek() {
+      const simbol = ["💖", "💕", "🎉", "✨", "💗"];
+
+      for (let i = 0; i < 35; i++) {
+        const elemen = document.createElement("span");
+
+        elemen.className = "efek";
+        elemen.textContent =
+          simbol[Math.floor(Math.random() * simbol.length)];
+
+        elemen.style.left = Math.random() * 100 + "vw";
+        elemen.style.setProperty(
+          "--durasi",
+          2.5 + Math.random() * 2 + "s"
+        );
+
+        document.body.appendChild(elemen);
+
+        elemen.addEventListener("animationend", function () {
+          elemen.remove();
+        });
+      }
+    }
+
+    function pindah(id) {
+      document.querySelectorAll("main section").forEach(
+        function (bagian) {
+          bagian.hidden = bagian.id !== id;
+        }
+      );
+    }
+
+    function kirimWA(pesan) {
+      if (!/^62\d{8,13}$/.test(nomorWA)) {
+        document.getElementById("hasil").textContent =
+          "Nomor WhatsApp belum diatur.";
+        return;
+      }
+
+      const link =
+        "https://wa.me/" +
+        nomorWA +
+        "?text=" +
+        encodeURIComponent(pesan);
+
+      window.location.href = link;
+    }
+
+    document.getElementById("buka").onclick = function () {
+      pindah("ucapan");
+      efek();
+    };
+
+    document.getElementById("lanjut").onclick = function () {
+      pindah("tembak");
+      efek();
+    };
+
+    document.getElementById("mau").onclick = function () {
+      efek();
+      kirimWA("Iya, aku mau jadi pacar kamu 💖");
+    };
+
+    document.getElementById("pikir").onclick = function () {
+      kirimWA("Aku pikir dulu ya 🤍");
+    };
+  </script>
+</body>
+</html>
