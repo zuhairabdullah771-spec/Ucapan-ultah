@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweet Nineteen Bocilku</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;display:grid;place-items:center;
+  font-family:Arial,sans-serif;background:#ffe4ef;
+  color:#842653;overflow-x:hidden;padding:20px
+}
+main{
+  position:relative;z-index:2;background:#fff;
+  border-radius:26px;padding:28px 22px;max-width:450px;
+  width:100%;text-align:center;box-shadow:0 12px 35px #d66b9433
+}
+h1{font-size:29px}
+p{line-height:1.65}
+button{
+  border:0;border-radius:30px;background:#b52d70;
+  color:white;font-size:18px;padding:15px 24px;
+  cursor:pointer;box-shadow:0 5px 15px #b52d7044
+}
+#pesan{animation:fade 1s ease}
+[hidden]{display:none!important}
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.particle{
+  position:fixed;pointer-events:none;z-index:5;
+  animation:fall 4s linear forwards
+}
+@keyframes fall{
+  from{transform:translateY(-10vh) rotate(0)}
+  to{transform:translateY(110vh) rotate(540deg)}
+}
+</style>
+</head>
+<body>
+<main>
+  <div style="font-size:52px">🎂</div>
+  <h1>Sweet Nineteen<br>Bocilku!</h1>
+  <p>Ada pesan spesial buat kamu 💌</p>
+  <button id="buka">Buka ucapan 💝</button>
+
+  <div id="pesan" hidden>
+    <h2>🎉 Happy 19th Birthday! 🎉</h2>
+    <p>Semoga panjang umur, sehat selalu, makin cantik,
+    makin dewasa, dan semua yang kamu semogakan
+    bisa tercapai yaa.</p>
+    <p>Jangan ngambek mulu, umur udah 19
+    tapi kelakuan masih 9 😭</p>
+    <p>Dan semoga dapet pacarnya aku ya
+    (bercanda 🤭).</p>
+    <p>Semoga rezekinya makin lancar,
+    bahagianya makin banyak, dan masalahnya
+    jangan ikut nambah umur wkwk.</p>
+    <p><b><p><b>Pokoknya sehat-sehat terus,
+bocil kesayanganku! 🤍🎂</b></p>
+
+<hr style="border:1px solid #f5d5e3;margin:25px 0">
+
+<h2>💌 Ada satu hal lagi...</h2>
+
+<p>
+  Sebenernya aku bikin ini bukan cuma buat
+  ngucapin ulang tahun kamu.
+</p>
+
+<p>
+  Aku nyaman sama kamu, dan aku pengen
+  jadi orang yang selalu ada buat kamu.
+</p>
+
+<p><b>
+  Jadi... kamu mau nggak jadi pacar aku? 🥺🤍
+</b></p>
+
+<a href="https://wa.me/6285930017833?text=Iya%2C%20aku%20mau%20jadi%20pacar%20kamu%20%F0%9F%92%96">
+  <button>Mau 💖</button>
+</a>
+
+<a href="https://wa.me/6285930017833?text=Aku%20pikir%20dulu%20ya%20🤍">
+  <button>Aku pikir dulu ya</button>
+</a>
+
+<p id="jawaban"></p>
+  </div>
+</main>
+document.getElementById("buka").addEventListener("click", function () {
+  const simbolEfek = ["💖", "💕", "🎉", "✨", "💗"];
+
+  for (let i = 0; i < 25; i++) {
+    const efek = document.createElement("span");
+    efek.textContent = simbolEfek[
+      Math.floor(Math.random() * simbolEfek.length)
+    ];
+
+    efek.style.position = "fixed";
+    efek.style.left = Math.random() * 100 + "vw";
+    efek.style.top = "-40px";
+    efek.style.fontSize = "28px";
+    efek.style.pointerEvents = "none";
+    efek.style.zIndex = "9999";
+
+    document.body.appendChild(efek);
+
+    efek.animate(
+      [
+        { transform: "translateY(0) rotate(0deg)", opacity: 1 },
+        {
+          transform: "translateY(110vh) rotate(360deg)",
+          opacity: 0
+        }
+      ],
+      {
+        duration: 2500 + Math.random() * 2000,
+        easing: "ease-in"
+      }
+    ).onfinish = function () {
+      efek.remove();
+    };
+  }
+});
+<script>
+const tombol=document.getElementById("buka");
+const pesan=document.getElementById("pesan");
+const simbol=["💖","💕","🎉","✨","🎊","💗"];
+
+function efek(jumlah){
+  for(let i=0;i<jumlah;i++){
+    const el=document.createElement("span");
+    el.className="particle";
+    el.textContent=simbol[Math.floor(Math.random()*simbol.length)];
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=16+Math.random()*20+"px";
+    el.style.animationDuration=2+Math.random()*3+"秒".replace("秒","s");
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),5000);
+  }
+}
+
+tombol.onclick=()=>{
+  pesan.hidden=false;
+  tombol.hidden=true;
+  efek(45);
+  setInterval(()=>efek(2),1100);
+};
+</script>
+</body>
+</html>
